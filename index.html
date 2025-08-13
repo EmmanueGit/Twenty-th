@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 20th Monthsary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --pastel-pink: #ffdfe6;
+            --darker-pink: #ff8fa3;
+            --accent-pink: #ff6b8b;
+            --text-color: #5a3d3d;
+            --white: #fff9fb;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--pastel-pink);
+            line-height: 1.6;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background-image: url('https://media.tenor.com/1MGcyWdEnmEAAAAi/cutecats-kitten.gif');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        .login-container {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .login-container h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+        }
+
+        .wordle-container {
+            margin: 20px 0;
+        }
+
+        .wordle-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .wordle-tile {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--darker-pink);
+            margin: 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            background-color: var(--white);
+        }
+
+        .wordle-tile.correct {
+            background-color: #a8e6cf;
+            border-color: #75c9a3;
+        }
+
+        .wordle-tile.present {
+            background-color: #ffd3b6;
+            border-color: #ffaa7a;
+        }
+
+        .wordle-tile.absent {
+            background-color: #d8d8d8;
+            border-color: #b8b8b8;
+        }
+
+        .wordle-tile.shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .keyboard {
+            margin-top: 20px;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+            flex-wrap: nowrap;
+            gap: 3px;
+        }
+
+        .keyboard-row:nth-child(2) {
+            padding: 0 15px;
+        }
+
+        .keyboard-row:nth-child(3) {
+            padding: 0 30px;
+        }
+
+        .key {
+            padding: 10px 12px;
+            margin: 0;
+            border: none;
+            background-color: var(--white);
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+            min-width: 35px;
+            font-size: 0.9rem;
+        }
+
+        .key:hover {
+            background-color: var(--primary-pink);
+            transform: translateY(-2px);
+        }
+
+        .key[data-key="ENTER"],
+        .key[data-key="DEL"] {
+            padding: 10px 10px;
+            background-color: var(--darker-pink);
+            color: white;
+        }
+
+        .wordle-game-keyboard-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+            flex-wrap: nowrap;
+            gap: 3px;
+        }
+
+        .wordle-game-keyboard-row:nth-child(2) {
+            padding: 0 15px;
+        }
+
+        .wordle-game-keyboard-row:nth-child(3) {
+            padding: 0 30px;
+        }
+
+        .hint {
+            font-style: italic;
+            color: var(--accent-pink);
+            margin-top: 15px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: var(--accent-pink);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-gif {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 20px;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        section {
+            margin: 40px 0;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            color: var(--accent-pink);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* Photo Gallery */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .mystery-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background-color: var(--darker-pink);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .mystery-image:hover {
+            transform: scale(1.03);
+        }
+
+        .question-mark {
+            font-size: 4rem;
+            color: var(--white);
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Full Screen Wordle Game Modal */
+        .game-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            text-align: center;
+            overflow-y: auto;
+            width: 600px;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            color: var(--accent-pink);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-game:hover {
+            transform: rotate(90deg);
+        }
+
+        .game-hint {
+            font-size: 1.2rem;
+            color: var(--accent-pink);
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .wordle-game-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .wordle-game-rows {
+            margin-bottom: 20px;
+        }
+
+        .wordle-game-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .wordle-game-tile {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--darker-pink);
+            margin: 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background-color: var(--white);
+        }
+
+        .wordle-game-tile.correct {
+            background-color: #a8e6cf;
+            border-color: #75c9a3;
+            transform: rotateY(360deg);
+        }
+
+        .wordle-game-tile.present {
+            background-color: #ffd3b6;
+            border-color: #ffaa7a;
+            transform: rotateY(360deg);
+        }
+
+        .wordle-game-tile.absent {
+            background-color: #d8d8d8;
+            border-color: #b8b8b8;
+        }
+
+        .wordle-game-keyboard {
+            margin-top: 25px;
+        }
+
+        .wordle-game-key {
+            padding: 10px 12px;
+            margin: 0;
+            border: none;
+            background-color: var(--white);
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+            min-width: 35px;
+            font-size: 0.9rem;
+        }
+
+        .wordle-game-key:hover {
+            background-color: var(--primary-pink);
+            transform: translateY(-2px);
+        }
+
+        .wordle-game-key[data-key="ENTER"],
+        .wordle-game-key[data-key="DEL"] {
+            padding: 10px 10px;
+            background-color: var(--darker-pink);
+            color: white;
+        }
+
+        /* Message Section */
+        .message-box {
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+        }
+
+        .message-box p {
+            margin-bottom: 20px;
+        }
+
+        .message-gif {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+        }
+
+        /* Time Together Section */
+        .time-together {
+            text-align: center;
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .timer-box {
+            background-color: var(--primary-pink);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 100px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .timer-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .timer-box span:first-child {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--white);
+            display: block;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-box span:last-child {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .timer-gif {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 50%;
+        }
+
+        #love-btn {
+            display: block;
+            margin: 20px auto;
+            background-color: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        #love-btn:hover {
+            background-color: var(--darker-pink);
+            transform: scale(1.05);
+        }
+
+        .heart-animation {
+            height: 100px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 80%;
+            max-height: 80%;
+            position: relative;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--accent-pink);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        #revealed-image {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        #image-caption {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        /* Fireworks Styles */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            animation: firework 1.5s ease-out forwards;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(3);
+                opacity: 0;
+            }
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: particle 2s ease-out forwards;
+        }
+
+        @keyframes particle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .special-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, var(--accent-pink), var(--darker-pink));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            display: none;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        .footer-gif {
+            width: 100px;
+            height: 100px;
+            margin-top: 15px;
+            border-radius: 50%;
+        }
+
+        /* Animation for floating hearts */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--accent-pink);
+            animation: float 4s linear forwards;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .timer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .wordle-tile {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .key {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                min-width: 32px;
+            }
+            
+            .mystery-image {
+                height: 180px;
+            }
+            
+            .question-mark {
+                font-size: 3rem;
+            }
+            
+            .wordle-game-tile {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                margin: 0 2px;
+            }
+            
+            .wordle-game-key {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                min-width: 32px;
+            }
+            
+            .game-modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .special-message {
+                font-size: 1.2rem;
+                padding: 20px;
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wordle-tile {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .key {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+                min-width: 28px;
+            }
+            
+            .keyboard-row:nth-child(2) {
+                padding: 0 10px;
+            }
+
+            .keyboard-row:nth-child(3) {
+                padding: 0 20px;
+            }
+            
+            .login-container {
+                padding: 20px 15px;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                padding: 15px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .mystery-image {
+                height: 150px;
+            }
+            
+            .wordle-game-tile {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .wordle-game-key {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+                min-width: 28px;
+            }
+            
+            .wordle-game-keyboard-row:nth-child(2) {
+                padding: 0 10px;
+            }
+            
+            .wordle-game-keyboard-row:nth-child(3) {
+                padding: 0 20px;
+            }
+            
+            .question-mark {
+                font-size: 2.5rem;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <h1>Guess the Word of Love</h1>
+            <p>Unlock our special monthsary site by guessing our special word</p>
+            <div class="wordle-container">
+                <div class="wordle-row" id="row1">
+                    <div class="wordle-tile" data-index="0"></div>
+                    <div class="wordle-tile" data-index="1"></div>
+                    <div class="wordle-tile" data-index="2"></div>
+                    <div class="wordle-tile" data-index="3"></div>
+                </div>
+                <div class="keyboard">
+                    <div class="keyboard-row">
+                        <button class="key" data-key="Q">Q</button>
+                        <button class="key" data-key="W">W</button>
+                        <button class="key" data-key="E">E</button>
+                        <button class="key" data-key="R">R</button>
+                        <button class="key" data-key="T">T</button>
+                        <button class="key" data-key="Y">Y</button>
+                        <button class="key" data-key="U">U</button>
+                        <button class="key" data-key="I">I</button>
+                        <button class="key" data-key="O">O</button>
+                        <button class="key" data-key="P">P</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" data-key="A">A</button>
+                        <button class="key" data-key="S">S</button>
+                        <button class="key" data-key="D">D</button>
+                        <button class="key" data-key="F">F</button>
+                        <button class="key" data-key="G">G</button>
+                        <button class="key" data-key="H">H</button>
+                        <button class="key" data-key="J">J</button>
+                        <button class="key" data-key="K">K</button>
+                        <button class="key" data-key="L">L</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button class="key" data-key="ENTER">ENTER</button>
+                        <button class="key" data-key="Z">Z</button>
+                        <button class="key" data-key="X">X</button>
+                        <button class="key" data-key="C">C</button>
+                        <button class="key" data-key="V">V</button>
+                        <button class="key" data-key="B">B</button>
+                        <button class="key" data-key="N">N</button>
+                        <button class="key" data-key="M">M</button>
+                        <button class="key" data-key="DEL">DEL</button>
+                    </div>
+                </div>
+            </div>
+            <p class="hint">Hint: It's how I feel about you (4 letters)</p>
+        </div>
+    </div>
+
+    <!-- Main Content (hidden until login) -->
+    <div class="container" id="main-content" style="display: none;">
+        <header class="header">
+            <h1>Happy 20th Monthsary!</h1>
+            <div class="hearts"></div>
+            <img src="https://media.tenor.com/pDW05qlI5h8AAAAi/cute-bunny.gif" alt="Cute GIF" class="header-gif">
+        </header>
+
+        <main>
+            <section class="photo-gallery">
+                <h2>Guess Our Memories</h2>
+                <div class="gallery-container">
+                    <div class="mystery-image" data-answer="PURPLE" data-hint="Color of something you like (6 letters)" data-image="images/PURPLE.jpg">
+                        <div class="question-mark">?</div>
+                    </div>
+                    <div class="mystery-image" data-answer="PAINTING" data-hint="Our special date activity (8 letters)" data-image="images/PAINTING.jpg">
+                        <div class="question-mark">?</div>
+                    </div>
+                    <div class="mystery-image" data-answer="MCDONALDS" data-hint="Our go-to food place (9 letters)" data-image="images/MCDONALDS.jpg">
+                        <div class="question-mark">?</div>
+                    </div>
+                    <div class="mystery-image" data-answer="BABYMO" data-hint=" ME (6 letters)" data-image="images/BABYMO.jpg">
+                        <div class="question-mark">?</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="message-section">
+                <h2>My Message to You</h2>
+                <div class="message-box">
+                    <p>My love, these past 20 months with you have been the most beautiful of my life. Every day with you feels like a dream come true. You're my happiness, my peace, and my greatest adventure. I love you more than words can express.</p>
+                    <img src="https://media.tenor.com/iFXnOUD2D7oAAAAi/milk-and-mocha.gif" alt="Love GIF" class="message-gif">
+                </div>
+            </section>
+
+            <section class="time-together">
+                <h2>Our Time Together</h2>
+                <div class="timer-container">
+                    <div class="timer-box">
+                        <span id="months">20</span>
+                        <span>Months</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="days">00</span>
+                        <span>Days</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="hours">00</span>
+                        <span>Hours</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="minutes">00</span>
+                        <span>Minutes</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="seconds">00</span>
+                        <span>Seconds</span>
+                    </div>
+                </div>
+                <img src="https://media.tenor.com/ya-lCrNEjDYAAAAi/adorable-big-fan.gif" alt="Love Timer GIF" class="timer-gif">
+                <button id="love-btn">Click for Love!</button>
+                <div class="heart-animation"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Created with all my love for you ❤️</p>
+            <img src="https://media.tenor.com/DXs3gd7Ce0kAAAAi/bubu-dudu-sseeyall.gif" alt="Footer GIF" class="footer-gif">
+        </footer>
+    </div>
+
+    <!-- Full Screen Wordle Game Modal -->
+    <div class="game-modal" id="game-modal">
+        <div class="game-modal-content">
+            <span class="close-game">&times;</span>
+            <p class="game-hint" id="game-hint-text">Hint will appear here</p>
+            <div class="wordle-game-container">
+                <div class="wordle-game-rows" id="game-rows"></div>
+                <div class="wordle-game-keyboard">
+                    <div class="wordle-game-keyboard-row">
+                        <button class="wordle-game-key" data-key="Q">Q</button>
+                        <button class="wordle-game-key" data-key="W">W</button>
+                        <button class="wordle-game-key" data-key="E">E</button>
+                        <button class="wordle-game-key" data-key="R">R</button>
+                        <button class="wordle-game-key" data-key="T">T</button>
+                        <button class="wordle-game-key" data-key="Y">Y</button>
+                        <button class="wordle-game-key" data-key="U">U</button>
+                        <button class="wordle-game-key" data-key="I">I</button>
+                        <button class="wordle-game-key" data-key="O">O</button>
+                        <button class="wordle-game-key" data-key="P">P</button>
+                    </div>
+                    <div class="wordle-game-keyboard-row">
+                        <button class="wordle-game-key" data-key="A">A</button>
+                        <button class="wordle-game-key" data-key="S">S</button>
+                        <button class="wordle-game-key" data-key="D">D</button>
+                        <button class="wordle-game-key" data-key="F">F</button>
+                        <button class="wordle-game-key" data-key="G">G</button>
+                        <button class="wordle-game-key" data-key="H">H</button>
+                        <button class="wordle-game-key" data-key="J">J</button>
+                        <button class="wordle-game-key" data-key="K">K</button>
+                        <button class="wordle-game-key" data-key="L">L</button>
+                    </div>
+                    <div class="wordle-game-keyboard-row">
+                        <button class="wordle-game-key" data-key="ENTER">ENTER</button>
+                        <button class="wordle-game-key" data-key="Z">Z</button>
+                        <button class="wordle-game-key" data-key="X">X</button>
+                        <button class="wordle-game-key" data-key="C">C</button>
+                        <button class="wordle-game-key" data-key="V">V</button>
+                        <button class="wordle-game-key" data-key="B">B</button>
+                        <button class="wordle-game-key" data-key="N">N</button>
+                        <button class="wordle-game-key" data-key="M">M</button>
+                        <button class="wordle-game-key" data-key="DEL">DEL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Reveal Modal -->
+    <div class="modal" id="image-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="revealed-image" src="" alt="Revealed Memory">
+            <p id="image-caption"></p>
+        </div>
+    </div>
+
+    <!-- Fireworks Container -->
+    <div class="fireworks-container" id="fireworks-container"></div>
+
+    <!-- Special Message -->
+    <div class="special-message" id="special-message">
+        🎉 Happy 20th Monthsary, My Love! 🎉<br>
+        <small>Here's to many more beautiful months together! 💕</small>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login Game Variables
+            const loginScreen = document.getElementById('login-screen');
+            const mainContent = document.getElementById('main-content');
+            const wordleTiles = document.querySelectorAll('.wordle-tile');
+            const keyboardKeys = document.querySelectorAll('.key');
+            const CORRECT_WORD = "LOVE";
+            let currentTile = 0;
+            let currentRow = 0;
+            
+            // Main Content Variables
+            const loveBtn = document.getElementById('love-btn');
+            const heartsContainer = document.querySelector('.hearts');
+            const heartAnimation = document.querySelector('.heart-animation');
+            
+            // Mystery Images Variables
+            const mysteryImages = document.querySelectorAll('.mystery-image');
+            const imageModal = document.getElementById('image-modal');
+            const revealedImage = document.getElementById('revealed-image');
+            const imageCaption = document.getElementById('image-caption');
+            const closeModal = document.querySelector('.close-modal');
+            
+            // Game Modal Variables
+            const gameModal = document.getElementById('game-modal');
+            const closeGame = document.querySelector('.close-game');
+            const gameHintText = document.getElementById('game-hint-text');
+            const gameRows = document.getElementById('game-rows');
+            const gameKeys = document.querySelectorAll('.wordle-game-key');
+            
+            // Fireworks Variables
+            const fireworksContainer = document.getElementById('fireworks-container');
+            const specialMessage = document.getElementById('special-message');
+            
+            // Game state
+            let currentGame = null;
+            
+            // Relationship start date (December 14, 2023 12:00 PM)
+            const startDate = new Date(2023, 11, 14, 12, 0, 0);
+            const monthsaryDate = new Date(2025, 7, 14, 0, 0, 0); // August 14, 2025 12:00 AM
+            
+            // Initialize
+            setupKeyboard();
+            setupMysteryImages();
+            updateTimeCounter();
+            setInterval(updateTimeCounter, 1000);
+            createHearts(5);
+            checkMonthsary();
+            
+            // Love button functionality
+            if (loveBtn) {
+                loveBtn.addEventListener('click', () => {
+                    createHearts(15);
+                    createFloatingHearts();
+                });
+            }
+            
+            // Check if it's monthsary time
+            function checkMonthsary() {
+                const now = new Date();
+                if (now >= monthsaryDate) {
+                    setTimeout(() => {
+                        showFireworks();
+                    }, 2000);
+                }
+            }
+            
+            // Fireworks function
+            function showFireworks() {
+                specialMessage.style.display = 'block';
+                
+                // Create multiple fireworks
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 300);
+                }
+                
+                // Hide special message after 5 seconds
+                setTimeout(() => {
+                    specialMessage.style.display = 'none';
+                }, 5000);
+            }
+            
+            function createFirework() {
+                const colors = ['#ff6b8b', '#ffb6c1', '#ff8fa3', '#ffd3e1', '#a8e6cf', '#ffd3b6'];
+                const x = Math.random() * window.innerWidth;
+                const y = window.innerHeight - Math.random() * 200;
+                
+                // Create main firework
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.width = '10px';
+                firework.style.height = '10px';
+                fireworksContainer.appendChild(firework);
+                
+                // Create particles after delay
+                setTimeout(() => {
+                    createFireworkParticles(x, y - 100);
+                    fireworksContainer.removeChild(firework);
+                }, 750);
+            }
+            
+            function createFireworkParticles(x, y) {
+                const colors = ['#ff6b8b', '#ffb6c1', '#ff8fa3', '#ffd3e1', '#a8e6cf', '#ffd3b6'];
+                const particleCount = 20;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework-particle';
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    const angle = (i / particleCount) * 2 * Math.PI;
+                    const velocity = 50 + Math.random() * 100;
+                    const dx = Math.cos(angle) * velocity;
+                    const dy = Math.sin(angle) * velocity;
+                    
+                    particle.style.setProperty('--dx', dx + 'px');
+                    particle.style.setProperty('--dy', dy + 'px');
+                    
+                    fireworksContainer.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        if (fireworksContainer.contains(particle)) {
+                            fireworksContainer.removeChild(particle);
+                        }
+                    }, 2000);
+                }
+            }
+            
+            // Keyboard Event Listeners for Login
+            function setupKeyboard() {
+                keyboardKeys.forEach(key => {
+                    key.addEventListener('click', () => {
+                        const keyValue = key.dataset.key;
+                        
+                        if (keyValue === "ENTER") {
+                            checkGuess();
+                        } else if (keyValue === "DEL") {
+                            deleteLetter();
+                        } else {
+                            addLetter(keyValue);
+                        }
+                    });
+                });
+                
+                // Physical keyboard support for login
+                document.addEventListener('keydown', (e) => {
+                    if (loginScreen.style.display !== 'none') {
+                        if (e.key === "Enter") {
+                            checkGuess();
+                        } else if (e.key === "Backspace") {
+                            deleteLetter();
+                        } else if (/^[A-Za-z]$/.test(e.key)) {
+                            addLetter(e.key.toUpperCase());
+                        }
+                    } else if (gameModal.style.display === 'flex' && currentGame) {
+                        if (e.key === "Enter") {
+                            submitWordleGuess();
+                        } else if (e.key === "Backspace") {
+                            deleteWordleLetter();
+                        } else if (/^[A-Za-z]$/.test(e.key)) {
+                            addWordleLetter(e.key.toUpperCase());
+                        }
+                    }
+                });
+            }
+            
+            function addLetter(letter) {
+                if (currentTile < 4 && currentRow === 0) {
+                    wordleTiles[currentTile].textContent = letter;
+                    wordleTiles[currentTile].dataset.letter = letter;
+                    currentTile++;
+                }
+            }
+            
+            function deleteLetter() {
+                if (currentTile > 0) {
+                    currentTile--;
+                    wordleTiles[currentTile].textContent = "";
+                    wordleTiles[currentTile].dataset.letter = "";
+                }
+            }
+            
+            function checkGuess() {
+                if (currentTile !== 4) return;
+                
+                const guess = Array.from(wordleTiles).slice(0, 4).map(tile => tile.dataset.letter).join('');
+                
+                if (guess === CORRECT_WORD) {
+                    // Correct guess - reveal main content
+                    wordleTiles.forEach((tile, index) => {
+                        setTimeout(() => {
+                            tile.classList.add('correct');
+                        }, index * 300);
+                    });
+                    
+                    setTimeout(() => {
+                        loginScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loginScreen.style.display = 'none';
+                            mainContent.style.display = 'block';
+                            createHearts(20);
+                            checkMonthsary();
+                        }, 500);
+                    }, 1500);
+                } else {
+                    // Wrong guess - shake animation
+                    wordleTiles.forEach(tile => {
+                        tile.classList.add('shake');
+                        setTimeout(() => {
+                            tile.classList.remove('shake');
+                        }, 500);
+                    });
+                    
+                    // Clear the current guess
+                    setTimeout(() => {
+                        wordleTiles.forEach(tile => {
+                            tile.textContent = "";
+                            tile.dataset.letter = "";
+                        });
+                        currentTile = 0;
+                    }, 500);
+                }
+            }
+            
+            // Setup Mystery Images
+            function setupMysteryImages() {
+                mysteryImages.forEach((mysteryImage) => {
+                    mysteryImage.addEventListener('click', () => {
+                        const answer = mysteryImage.dataset.answer;
+                        const hint = mysteryImage.dataset.hint;
+                        const imageUrl = mysteryImage.dataset.image;
+                        
+                        startWordleGame(answer, hint, imageUrl);
+                    });
+                });
+                
+                // Game modal event listeners
+                if (closeGame) {
+                    closeGame.addEventListener('click', () => {
+                        gameModal.style.display = 'none';
+                        currentGame = null;
+                    });
+                }
+                
+                if (gameModal) {
+                    gameModal.addEventListener('click', (e) => {
+                        if (e.target === gameModal) {
+                            gameModal.style.display = 'none';
+                            currentGame = null;
+                        }
+                    });
+                }
+                
+                // Game keyboard event listeners
+                gameKeys.forEach(key => {
+                    key.addEventListener('click', () => {
+                        const keyValue = key.dataset.key;
+                        handleWordleGameInput(keyValue);
+                    });
+                });
+                
+                // Modal close functionality
+                if (closeModal) {
+                    closeModal.addEventListener('click', () => {
+                        imageModal.style.display = 'none';
+                    });
+                }
+                
+                if (imageModal) {
+                    imageModal.addEventListener('click', (e) => {
+                        if (e.target === imageModal) {
+                            imageModal.style.display = 'none';
+                        }
+                    });
+                }
+            }
+            
+            function startWordleGame(answer, hint, imageUrl) {
+                currentGame = {
+                    answer: answer.toUpperCase(),
+                    hint: hint,
+                    imageUrl: imageUrl,
+                    currentRow: 0,
+                    currentTile: 0,
+                    maxRows: 6,
+                    gameOver: false
+                };
+                
+                // Set up the game modal
+                gameHintText.textContent = hint;
+                setupGameGrid();
+                gameModal.style.display = 'flex';
+            }
+            
+            function setupGameGrid() {
+                const wordLength = currentGame.answer.length;
+                gameRows.innerHTML = '';
+                
+                for (let row = 0; row < currentGame.maxRows; row++) {
+                    const rowDiv = document.createElement('div');
+                    rowDiv.classList.add('wordle-game-row');
+                    
+                    for (let col = 0; col < wordLength; col++) {
+                        const tile = document.createElement('div');
+                        tile.classList.add('wordle-game-tile');
+                        tile.dataset.row = row;
+                        tile.dataset.col = col;
+                        rowDiv.appendChild(tile);
+                    }
+                    
+                    gameRows.appendChild(rowDiv);
+                }
+            }
+            
+            function handleWordleGameInput(keyValue) {
+                if (!currentGame || currentGame.gameOver) return;
+                
+                if (keyValue === "ENTER") {
+                    submitWordleGuess();
+                } else if (keyValue === "DEL") {
+                    deleteWordleLetter();
+                } else {
+                    addWordleLetter(keyValue);
+                }
+            }
+            
+            function addWordleLetter(letter) {
+                const wordLength = currentGame.answer.length;
+                
+                if (currentGame.currentTile < wordLength) {
+                    const tile = gameRows.querySelector(`[data-row="${currentGame.currentRow}"][data-col="${currentGame.currentTile}"]`);
+                    if (tile) {
+                        tile.textContent = letter;
+                        tile.dataset.letter = letter;
+                        currentGame.currentTile++;
+                    }
+                }
+            }
+            
+            function deleteWordleLetter() {
+                if (currentGame.currentTile > 0) {
+                    currentGame.currentTile--;
+                    const tile = gameRows.querySelector(`[data-row="${currentGame.currentRow}"][data-col="${currentGame.currentTile}"]`);
+                    if (tile) {
+                        tile.textContent = "";
+                        tile.dataset.letter = "";
+                    }
+                }
+            }
+            
+            function submitWordleGuess() {
+                const wordLength = currentGame.answer.length;
+                
+                if (currentGame.currentTile !== wordLength) return;
+                
+                // Get the current guess
+                const guess = [];
+                for (let col = 0; col < wordLength; col++) {
+                    const tile = gameRows.querySelector(`[data-row="${currentGame.currentRow}"][data-col="${col}"]`);
+                    if (tile && tile.dataset.letter) {
+                        guess.push(tile.dataset.letter);
+                    }
+                }
+                
+                const guessWord = guess.join('');
+                
+                // Check the guess against the answer
+                const result = checkWordleGuess(guessWord, currentGame.answer);
+                
+                // Apply colors to tiles
+                for (let col = 0; col < wordLength; col++) {
+                    const tile = gameRows.querySelector(`[data-row="${currentGame.currentRow}"][data-col="${col}"]`);
+                    if (tile) {
+                        setTimeout(() => {
+                            tile.classList.add(result[col]);
+                        }, col * 200);
+                    }
+                }
+                
+                if (guessWord === currentGame.answer) {
+                    // Correct guess - show image
+                    currentGame.gameOver = true;
+                    setTimeout(() => {
+                        gameModal.style.display = 'none';
+                        showRevealedImage(currentGame.imageUrl, `You got it! The answer was "${currentGame.answer}"`);
+                        currentGame = null;
+                    }, wordLength * 200 + 500);
+                } else if (currentGame.currentRow >= currentGame.maxRows - 1) {
+                    // Game over
+                    currentGame.gameOver = true;
+                    setTimeout(() => {
+                        gameModal.style.display = 'none';
+                        showRevealedImage(currentGame.imageUrl, `Game Over! The answer was "${currentGame.answer}"`);
+                        currentGame = null;
+                    }, wordLength * 200 + 500);
+                } else {
+                    // Next row
+                    currentGame.currentRow++;
+                    currentGame.currentTile = 0;
+                }
+            }
+            
+            function checkWordleGuess(guess, answer) {
+                const result = [];
+                const answerArray = answer.split('');
+                const guessArray = guess.split('');
+                
+                // First pass: check for correct letters in correct positions
+                for (let i = 0; i < guessArray.length; i++) {
+                    if (guessArray[i] === answerArray[i]) {
+                        result[i] = 'correct';
+                        answerArray[i] = null; // Mark as used
+                        guessArray[i] = null; // Mark as used
+                    }
+                }
+                
+                // Second pass: check for correct letters in wrong positions
+                for (let i = 0; i < guessArray.length; i++) {
+                    if (guessArray[i] !== null) {
+                        const foundIndex = answerArray.indexOf(guessArray[i]);
+                        if (foundIndex !== -1) {
+                            result[i] = 'present';
+                            answerArray[foundIndex] = null; // Mark as used
+                        } else {
+                            result[i] = 'absent';
+                        }
+                    }
+                }
+                
+                return result;
+            }
+            
+            function showRevealedImage(imageUrl, caption) {
+                if (revealedImage && imageCaption && imageModal) {
+                    revealedImage.src = imageUrl;
+                    imageCaption.textContent = caption;
+                    imageModal.style.display = 'flex';
+                }
+            }
+            
+            // Time counter function
+// Updated Time Counter Function - Synced to Philippine Time (UTC+8)
+function updateTimeCounter() {
+    // Get current time in Philippine timezone (UTC+8)
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const phTime = new Date(utc + (8 * 3600000)); // UTC+8 for Philippines
+    
+    // Target midnight (12:00 AM August 14, 2025) in Philippine time
+    const midnight = new Date(2025, 7, 14, 0, 0, 0); // August 14, 2025 12:00 AM PH time
+    
+    if (phTime >= midnight) {
+        // It's past midnight - show the actual monthsary time since start date
+        const startDate = new Date(2023, 11, 14, 12, 0, 0); // December 14, 2023 12:00 PM PH time
+        const timeSince = phTime - startDate;
+        
+        // Calculate months more accurately
+        let months = 0;
+        let tempDate = new Date(startDate);
+        
+        while (tempDate < phTime) {
+            tempDate.setMonth(tempDate.getMonth() + 1);
+            if (tempDate <= phTime) {
+                months++;
+            }
+        }
+        
+        // Calculate remaining time after months
+        const lastMonthDate = new Date(startDate);
+        lastMonthDate.setMonth(lastMonthDate.getMonth() + months);
+        
+        const remainingTime = phTime - lastMonthDate;
+        const remainingDays = Math.floor(remainingTime / (1000 * 60 * 60 * 24));
+        const remainingHours = Math.floor((remainingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const remainingMinutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
+        const remainingSeconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+        
+        // Update the display - will show 20 months after midnight
+        const monthsEl = document.getElementById('months');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        
+        if (monthsEl) monthsEl.textContent = months.toString().padStart(2, '0');
+        if (daysEl) daysEl.textContent = remainingDays.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = remainingHours.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = remainingMinutes.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = remainingSeconds.toString().padStart(2, '0');
+        
+    } else {
+        // Countdown to midnight Philippine time
+        const timeLeft = midnight - phTime;
+        
+        const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
+        const minutesLeft = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsLeft = Math.floor((timeLeft % (1000 * 60)) / 1000);
+        
+        // Update the display for countdown
+        const monthsEl = document.getElementById('months');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        
+        // Show 19 months, 30 days until we hit midnight and become 20 months
+        if (monthsEl) monthsEl.textContent = "19";
+        if (daysEl) daysEl.textContent = "30";
+        if (hoursEl) hoursEl.textContent = hoursLeft.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = minutesLeft.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = secondsLeft.toString().padStart(2, '0');
+    }
+}
+
+// Initialize the timer and update every second
+updateTimeCounter();
+setInterval(updateTimeCounter, 1000);
+
+// Optional: Display current Philippine time for verification
+function displayPhTime() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const phTime = new Date(utc + (8 * 3600000));
+    
+    console.log('Current PH Time:', phTime.toLocaleString('en-PH', {
+        timeZone: 'Asia/Manila',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    }));
+}
+
+// Call this to verify the time sync (optional)
+displayPhTime();
+            
+            // Heart creation functions
+            function createHearts(count) {
+                if (!heartsContainer) return;
+                
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '❤️';
+                        heart.classList.add('heart');
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.animationDelay = Math.random() * 2 + 's';
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            if (heartsContainer.contains(heart)) {
+                                heartsContainer.removeChild(heart);
+                            }
+                        }, 4000);
+                    }, i * 100);
+                }
+            }
+            
+            function createFloatingHearts() {
+                if (!heartAnimation) return;
+                
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '💕';
+                        heart.classList.add('heart');
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                        heartAnimation.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            if (heartAnimation.contains(heart)) {
+                                heartAnimation.removeChild(heart);
+                            }
+                        }, 4000);
+                    }, i * 200);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
